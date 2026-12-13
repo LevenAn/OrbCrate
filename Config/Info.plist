@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>$(DEVELOPMENT_LANGUAGE)</string>
+    <key>CFBundleDisplayName</key>
+    <string>OrbSpace</string>
+    <key>CFBundleExecutable</key>
+    <string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key>
+    <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>$(PRODUCT_NAME)</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(MARKETING_VERSION)</string>
+    <key>CFBundleVersion</key>
+    <string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+    </dict>
+    <key>NSHealthShareUsageDescription</key>
+    <string>在你启用健康卡片能力后，OrbSpace 读取今天的步数和心率，并在卡片上显示汇总。</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>当你选择相册素材作为卡片内容时，OrbSpace 使用你选中的照片。</string>
+    <key>NSPhotoLibraryAddUsageDescription</key>
+    <string>在你选择将图片保存到相册时，OrbSpace 将该图片写入相册。</string>
+    <key>NSCameraUsageDescription</key>
+    <string>OrbSpace 使用相机扫描应用包分享码，或在你确认后把拍下的照片提供给当前卡片。</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>OrbSpace 使用蓝牙向附近设备分享应用包，或在你开启卡片权限后读取指定 BLE 设备的数据。</string>
+    <key>NSMotionUsageDescription</key>
+    <string>开启当前卡片的陀螺仪权限后，OrbSpace 读取短时间的设备旋转速率。</string>
+    <key>NSCalendarsUsageDescription</key>
+    <string>在你确认后，OrbSpace 将当前卡片提供的事件写入系统日历。</string>
+    <key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+    <string>在你确认后，OrbSpace 将当前卡片提供的事件写入系统日历。</string>
+    <key>NSRemindersUsageDescription</key>
+    <string>在你确认后，OrbSpace 将当前卡片提供的事项写入系统提醒事项。</string>
+    <key>NSRemindersFullAccessUsageDescription</key>
+    <string>系统需要提醒事项权限，OrbSpace 只创建你确认的事项。</string>
+    <key>OrbSpaceHTTPSOrigins</key>
+    <array/>
+    <key>OrbSpaceWebSocketOrigins</key>
+    <array/>
+    <key>OrbSpaceHealthKitEnabled</key>
+    <string>$(ORBSPACE_HEALTHKIT_ENABLED)</string>
+    <key>OrbSpaceNetworkUsageDescription</key>
+    <string>启用公共 API 能力的卡片可以通过 HTTPS 请求受支持的公开服务，例如天气和汇率。</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>OrbSpace 在你选择附近分享时使用局域网发现设备，并发送或接收应用包。</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_orbshare._tcp</string>
+    </array>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>OrbSpace 应用包</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Owner</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>com.orbspace.orb-package</string>
+            </array>
+        </dict>
+    </array>
+    <key>LSSupportsOpeningDocumentsInPlace</key>
+    <true/>
+    <key>UTExportedTypeDeclarations</key>
+    <array>
+        <dict>
+            <key>UTTypeIdentifier</key>
+            <string>com.orbspace.orb-package</string>
+            <key>UTTypeDescription</key>
+            <string>OrbSpace Package</string>
+            <key>UTTypeConformsTo</key>
+            <array>
+                <string>public.content</string>
+                <string>public.data</string>
+            </array>
+            <key>UTTypeTagSpecification</key>
+            <dict>
+                <key>public.filename-extension</key>
+                <array>
+                    <string>orb</string>
+                </array>
+            </dict>
+        </dict>
+    </array>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key>
+        <false/>
+        <key>UISceneConfigurations</key>
+        <dict>
+            <key>UIWindowSceneSessionRoleApplication</key>
+            <array>
+                <dict>
+                    <key>UISceneConfigurationName</key>
+                    <string>Workspace</string>
+                    <key>UISceneDelegateClassName</key>
+                    <string>OSSceneDelegate</string>
+                </dict>
+            </array>
+        </dict>
+    </dict>
+    <key>UILaunchScreen</key>
+    <dict/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+</dict>
+</plist>

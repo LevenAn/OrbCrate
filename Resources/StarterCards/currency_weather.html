@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>行前天气与汇率</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --canvas: #edf2fa; --paper: #fbfdff; --ink: #17243e; --muted: #4b5d79;
+      --line: #ccd7e9; --accent: #214c9b; --on-accent: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #161d2b; --paper: #202a3c; --ink: #f1f6ff; --muted: #b9c9e5;
+        --line: #3c4a63; --accent: #bbd4ff; --on-accent: #13284c;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 1rem/1.5 -apple-system, system-ui, sans-serif; }
+    main { max-width: 42rem; margin: auto; padding: 1rem 1rem 2rem; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(1.55rem, 6vw, 2.25rem); line-height: 1.2; }
+    h2 { font-size: 1.05rem; }
+    .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .5rem; margin: .8rem 0; }
+    label { display: block; font-size: .88rem; font-weight: 650; }
+    .toolbar label { grid-column: 1 / -1; }
+    button, select, input { min-height: 2.75rem; border-radius: .8rem; font: inherit; }
+    select, input { min-width: 0; width: 100%; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: .5rem .7rem; }
+    button { border: 0; background: var(--accent); color: var(--on-accent); padding: .5rem .85rem; font-weight: 650; }
+    button:disabled, select:disabled { opacity: .65; }
+    .weather {
+      min-height: 15rem; display: grid; align-content: space-between; gap: .65rem; position: relative; isolation: isolate; overflow: hidden;
+      border-radius: 1.6rem; padding: 1.2rem; color: #fff; background: linear-gradient(155deg, #183379, #315eae 82%, #3767b5);
+    }
+    .weather::before {
+      content: ""; position: absolute; top: 1.3rem; right: 1.2rem; width: 7.5rem; height: 7.5rem; z-index: -1;
+      border-radius: 50%; background: radial-gradient(circle at 35% 32%, #e3f0ff, #a2c4fff0 56%, #6190d6 85%);
+      box-shadow: 0 0 3rem #b9d5ff65; opacity: .75;
+    }
+    .weather[data-sky="cloudy"]::before { background: radial-gradient(circle at 35% 30%, #eff1fa, #9daac8 75%); }
+    .weather[data-sky="rain"]::before { background: radial-gradient(circle at 35% 30%, #a3c0ec, #536996 70%); }
+    .temperature {
+      display: block; font-variant-numeric: tabular-nums; font-size: clamp(3rem, 11vw, 4.7rem);
+      font-weight: 700; letter-spacing: -.065em; line-height: 1.04;
+    }
+    .weather p { color: #ecf3ff; }
+    .exchange { margin-top: .8rem; padding: 1.05rem; background: var(--paper); border: 1px solid var(--line); border-radius: 1.35rem; }
+    .exchange p { color: var(--muted); }
+    .exchange label { margin: .7rem 0 .3rem; }
+    output { display: block; margin: .45rem 0 .1rem; font-size: clamp(1.15rem, 5vw, 1.7rem); font-weight: 700; overflow-wrap: anywhere; }
+    .note { font-size: .83rem; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>行前天气与汇率</h1>
+    <div class="toolbar">
+      <label for="city">目的地</label>
+      <select id="city">
+        <option value="tokyo">东京 · 日本</option>
+        <option value="seoul">首尔 · 韩国</option>
+        <option value="singapore">新加坡</option>
+        <option value="paris">巴黎 · 法国</option>
+      </select>
+      <button type="button" id="refresh">刷新</button>
+    </div>
+    <section class="weather" id="weather" aria-labelledby="weather-title">
+      <h2 id="weather-title">当前天气</h2>
+      <div>
+        <strong class="temperature" id="temperature">—</strong>
+        <p id="condition"></p>
+      </div>
+      <p class="note" id="weather-note" role="status">正在读取 Open-Meteo</p>
+    </section>
+    <section class="exchange" aria-labelledby="exchange-title">
+      <h2 id="exchange-title">参考汇率</h2>
+      <p id="rate" role="status">等待查询</p>
+      <label for="amount">换算金额（CNY）</label>
+      <input type="number" id="amount" min="0" max="1000000000" step="any" inputmode="decimal" value="100">
+      <output id="converted" for="amount city">—</output>
+      <p class="note" id="rate-note">数据来源：Frankfurter</p>
+    </section>
+  </main>
+  <script>
+    'use strict';
+    const select = document.querySelector('#city');
+    const refresh = document.querySelector('#refresh');
+    const weather = document.querySelector('#weather');
+    const weatherTitle = document.querySelector('#weather-title');
+    const temperature = document.querySelector('#temperature');
+    const condition = document.querySelector('#condition');
+    const weatherNote = document.querySelector('#weather-note');
+    const rateLabel = document.querySelector('#rate');
+    const rateNote = document.querySelector('#rate-note');
+    const converted = document.querySelector('#converted');
+    const amount = document.querySelector('#amount');
+    let busy = false;
+    let pendingConversion;
+    let inputVersion = 0;
+
+    function readAmount() {
+      return Number.isFinite(amount.valueAsNumber) ? amount.valueAsNumber : null;
+    }
+
+    function setBusy(value) {
+      busy = value;
+      select.disabled = refresh.disabled = value;
+    }
+
+    function render(view) {
+      weatherTitle.textContent = view.weatherTitle;
+      weather.dataset.sky = view.sky;
+      temperature.textContent = view.temperature;
+      condition.textContent = view.condition;
+      weatherNote.textContent = view.weatherNote;
+      rateLabel.textContent = view.rateLabel;
+      rateNote.textContent = view.rateNote;
+      converted.textContent = view.converted;
+    }
+
+    function scheduleConversion() {
+      clearTimeout(pendingConversion);
+      pendingConversion = setTimeout(convert, 150);
+    }
+
+    async function convert() {
+      if (busy) return;
+      const version = inputVersion;
+      setBusy(true);
+      try {
+        const view = await OrbView.dispatch('convert', {amount: readAmount()});
+        if (inputVersion === version) converted.textContent = view.converted;
+      } catch (error) {
+        converted.textContent = '—';
+      } finally {
+        setBusy(false);
+        if (inputVersion !== version) scheduleConversion();
+      }
+    }
+
+    async function load(event) {
+      if (busy) return;
+      clearTimeout(pendingConversion);
+      const version = inputVersion;
+      setBusy(true);
+      weatherTitle.textContent = select.selectedOptions[0].textContent + ' · 当前天气';
+      weather.dataset.sky = 'cloudy';
+      temperature.textContent = converted.textContent = '—';
+      condition.textContent = '';
+      weatherNote.textContent = '正在读取 Open-Meteo';
+      rateLabel.textContent = '正在查询参考汇率';
+      rateNote.textContent = '数据来源：Frankfurter';
+      try {
+        const view = await OrbView.dispatch(event, {city: select.value, amount: readAmount()});
+        render(view);
+        if (inputVersion !== version) converted.textContent = '—';
+      } catch (error) {
+        weatherNote.textContent = '天气暂不可用：' + error.message;
+        rateLabel.textContent = '汇率暂不可用：' + error.message;
+      } finally {
+        setBusy(false);
+        if (inputVersion !== version) scheduleConversion();
+      }
+    }
+
+    select.addEventListener('change', () => load('refresh'));
+    refresh.addEventListener('click', () => load('refresh'));
+    amount.addEventListener('input', () => {
+      inputVersion += 1;
+      scheduleConversion();
+    });
+    load('init');
+  </script>
+</body>
+</html>

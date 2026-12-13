@@ -1,0 +1,575 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6241E76F76D26602524F1F16 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = CB79AC2EDE37605016FCFB62 /* main.m */; };
+		C05E2B4495B75E27FD4C8CE0 /* OSAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 25B1AF83780903F6924DBD4D /* OSAppDelegate.m */; };
+		75EBC07140D59F7FCF543D1A /* OSSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 915B7257FD826992DCD20C76 /* OSSceneDelegate.m */; };
+		E093BBC8B973DA654581703D /* OSAppManifest.m in Sources */ = {isa = PBXBuildFile; fileRef = 8DDA72AB2D1BC641D92292EB /* OSAppManifest.m */; };
+		3CA8FA42E91361788DFB270A /* OSSandboxViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7345CE2192753CF4931A1F1F /* OSSandboxViewController.m */; };
+		229F094CE387779751515B95 /* OSBridgeHub.m in Sources */ = {isa = PBXBuildFile; fileRef = 6BC345F9FFFC522570B16F2D /* OSBridgeHub.m */; };
+		14FD568C05EA4660A6988421 /* OSLogicRuntime.m in Sources */ = {isa = PBXBuildFile; fileRef = 91DA3B0342F140949D27F521 /* OSLogicRuntime.m */; };
+		6C4B2C3ECCA909C34C5B80A4 /* OSInjectedSDK.js in Resources */ = {isa = PBXBuildFile; fileRef = 2DA80A2751DB3CED45A32C20 /* OSInjectedSDK.js */; };
+		A57429C3D5BD4A67B21932AA /* OSInjectedViewSDK.js in Resources */ = {isa = PBXBuildFile; fileRef = 98BDEB652DB0444DA9E8530D /* OSInjectedViewSDK.js */; };
+		CCCC850FB6DBA357BEFDBC2B /* OSStoragePlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 88D305F9A3808E5830ED0E3B /* OSStoragePlugin.m */; };
+		5480E315074E768FC3F58FF0 /* OSNetworkPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = BD580C7AB56AB70AF06CB668 /* OSNetworkPlugin.m */; };
+		6C28EB49129F7EF3F9D30EB3 /* OSDevicePlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = F1E2F4168B606F0121D7014D /* OSDevicePlugin.m */; };
+		CC3C6968B162C5A618F022A9 /* OSHealthPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = A3CCFCFD3E32DCDC169FD9B4 /* OSHealthPlugin.m */; };
+		7724A21E7040631BE3A67BC7 /* OSWorkspaceViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 81AF9928E51BA91EA6538DCA /* OSWorkspaceViewController.m */; };
+		B29858C16EBC5B8D5AB476DF /* trip_planner.html in Resources */ = {isa = PBXBuildFile; fileRef = 47DD9C6CF469DD5F74FAB6F2 /* trip_planner.html */; };
+		7957DD92139B04D0C50C107A /* currency_weather.html in Resources */ = {isa = PBXBuildFile; fileRef = C8432811EE2D4CD1B592FE20 /* currency_weather.html */; };
+		B7DB1479CFD1612E5467830B /* health_pulse.html in Resources */ = {isa = PBXBuildFile; fileRef = F8FF7E40DEA90A6AF08EC5CD /* health_pulse.html */; };
+		5C483759A5464B00B6711A01 /* trip_planner.logic.js in Resources */ = {isa = PBXBuildFile; fileRef = C64E802250374DCF82001F21 /* trip_planner.logic.js */; };
+		022CCE768B724766B24A53A1 /* currency_weather.logic.js in Resources */ = {isa = PBXBuildFile; fileRef = 2B567A42F46D4FDC9E3FC8DB /* currency_weather.logic.js */; };
+		19614308005B4368ACE77F6E /* health_pulse.logic.js in Resources */ = {isa = PBXBuildFile; fileRef = 70AFC34AF1C64D4DADD3A33F /* health_pulse.logic.js */; };
+		7F0E249CD1EE21806AA8052F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E9DEEE570B1182595FBFB60E /* Foundation.framework */; };
+		ECCEB436B003880DAE4727ED /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 71EE272164B908EA3F8D767F /* UIKit.framework */; };
+		EC0EE68D647312B38478F9E2 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 55CBF3973F59182DA89A69ED /* WebKit.framework */; };
+		723C631888AB498DB4D9B389 /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 329DE854D7C34614A36979EC /* JavaScriptCore.framework */; };
+		B68932B233A92921B2678536 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6E02F5067D7E610D5C10736 /* UserNotifications.framework */; };
+		022616F4A7BEDE4A0F16727B /* HealthKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 61F6A4AE0A706C792060FC47 /* HealthKit.framework */; };
+		7DBEC8320BC9AC2381F0E7A6 /* OSAlarmPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 17B4611764020A24ACC6B132 /* OSAlarmPlugin.m */; };
+		2DE0729B9A99B04200DBE6DA /* OSBluetoothPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 4CB11F931C411EDD39959E7B /* OSBluetoothPlugin.m */; };
+		0F2C336584009A0F456893DD /* OSCardsPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = E455AFD6540330C94E070A90 /* OSCardsPlugin.m */; };
+		012A276357D0BA602FBE9FBC /* OSEventPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 6C602EF46BEC3EFCA23ECC9F /* OSEventPlugin.m */; };
+		E4B62BB720D1575B09F239F5 /* OSMailPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 9A59E6E2E4788D047A677529 /* OSMailPlugin.m */; };
+		EC2A8E98E253D108B8450062 /* OSMediaPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = D884E9BE5B03DE74FF25446C /* OSMediaPlugin.m */; };
+		574972E28AAA20D83FB4F2C7 /* OSMotionPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 090BF36378301AA4935235FA /* OSMotionPlugin.m */; };
+		77E0F302AA59FC1C4A169527 /* OSWebSocketPlugin.m in Sources */ = {isa = PBXBuildFile; fileRef = 97F84F23D206DE76A41FFFEC /* OSWebSocketPlugin.m */; };
+		6CC78D911FB3C008183FD092 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A5B07EEBC77BB2E3518ABB5 /* AVFoundation.framework */; };
+		DD507684E71E1657583C7830 /* CoreBluetooth.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 39A061BD72F27D30A4D09FDA /* CoreBluetooth.framework */; };
+		33C60D0C42986954EC548C79 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0B74F8525539C395737A6956 /* CoreMotion.framework */; };
+		1FAF753C519C6E3A673EE0FD /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C9EDDAFE6A4EF6D77A77EC2E /* EventKit.framework */; };
+		D4D149CA98F7F6478D1B33AE /* ImageIO.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F413487EEE635771697F98D /* ImageIO.framework */; };
+		2AE070FE93650E301E00FAD1 /* MessageUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1DF235105A97E3F74C55C59F /* MessageUI.framework */; };
+		5CB0F2F369193FBA8C8BAF8D /* PhotosUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A10192EF7DFC93677F7210B1 /* PhotosUI.framework */; };
+		69C884A424E4045A64D42917 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 29808621098B8F4DCDC13C09 /* UniformTypeIdentifiers.framework */; };
+		5F346CD59A75FAD5E0964086 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1AC843A7AC8546197BB46B90 /* CoreGraphics.framework */; };
+		BF533ECB68CA5CD4BB023C89 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B0F0CF8446A92CCD1C26C49 /* QuartzCore.framework */; };
+		64E37887F6BD9D68ACA05472 /* OSOrbPackage.m in Sources */ = {isa = PBXBuildFile; fileRef = CF2AA3ED57869A9A4486371C /* OSOrbPackage.m */; };
+		72557E5BFB43822935F75592 /* OSOrbShareViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A53E987A2EE7C6BD0A358B1 /* OSOrbShareViewController.m */; };
+		16D575D0670ED6D3A948B079 /* OSLANShare.m in Sources */ = {isa = PBXBuildFile; fileRef = 647C6F9A7DF61F375EC81E02 /* OSLANShare.m */; };
+		AED0D42871E76A4B004B980E /* OSBLEShare.m in Sources */ = {isa = PBXBuildFile; fileRef = D3B61373CA562440F2177D1B /* OSBLEShare.m */; };
+		016038A6ABA596B5E3D7ABD1 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 585E4919E372A12EF1408BEC /* CoreImage.framework */; };
+		EDBC5AF7C94BB1D990FA0B19 /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0BF444DA1BFC371DE8935A7F /* Network.framework */; };
+		AE5365CB8F0142071827B50A /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 401F7B775472DB243BF43DF6 /* Security.framework */; };
+		FB569F2627C980D6B15E08DB /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = AF78FC82E7CA59982F5D4328 /* libz.tbd */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		CB79AC2EDE37605016FCFB62 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = main.m; sourceTree = "<group>"; };
+		E09B1A8050B06105CADC8432 /* OSAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSAppDelegate.h; path = OSAppDelegate.h; sourceTree = "<group>"; };
+		25B1AF83780903F6924DBD4D /* OSAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSAppDelegate.m; path = OSAppDelegate.m; sourceTree = "<group>"; };
+		415553E297037FFF338C050C /* OSSceneDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSSceneDelegate.h; path = OSSceneDelegate.h; sourceTree = "<group>"; };
+		915B7257FD826992DCD20C76 /* OSSceneDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSSceneDelegate.m; path = OSSceneDelegate.m; sourceTree = "<group>"; };
+		41D3B8310FAFECFBB479A1E5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = Info.plist; sourceTree = "<group>"; };
+		529CEEF58468F3778F29192B /* OrbSpace.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = OrbSpace.entitlements; path = OrbSpace.entitlements; sourceTree = "<group>"; };
+		DC92C670686E3541E23B47E5 /* OSAppManifest.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSAppManifest.h; path = OSAppManifest.h; sourceTree = "<group>"; };
+		8DDA72AB2D1BC641D92292EB /* OSAppManifest.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSAppManifest.m; path = OSAppManifest.m; sourceTree = "<group>"; };
+		AD13302A8D8A0708BC5F1BBB /* OSSandboxViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSSandboxViewController.h; path = OSSandboxViewController.h; sourceTree = "<group>"; };
+		7345CE2192753CF4931A1F1F /* OSSandboxViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSSandboxViewController.m; path = OSSandboxViewController.m; sourceTree = "<group>"; };
+		544AD24EBDB0B085D795B902 /* OSBridgeHub.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSBridgeHub.h; path = OSBridgeHub.h; sourceTree = "<group>"; };
+		6BC345F9FFFC522570B16F2D /* OSBridgeHub.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSBridgeHub.m; path = OSBridgeHub.m; sourceTree = "<group>"; };
+		B30E090B7BA100D3D5EB1AC6 /* OSBridgePluginProtocol.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSBridgePluginProtocol.h; path = OSBridgePluginProtocol.h; sourceTree = "<group>"; };
+		B81E1BB745FC43F4AB087116 /* OSLogicRuntime.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSLogicRuntime.h; sourceTree = "<group>"; };
+		91DA3B0342F140949D27F521 /* OSLogicRuntime.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSLogicRuntime.m; sourceTree = "<group>"; };
+		2DA80A2751DB3CED45A32C20 /* OSInjectedSDK.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = OSInjectedSDK.js; path = OSInjectedSDK.js; sourceTree = "<group>"; };
+		98BDEB652DB0444DA9E8530D /* OSInjectedViewSDK.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = OSInjectedViewSDK.js; sourceTree = "<group>"; };
+		25737CCDBC3B481E922E2D00 /* OSStoragePlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSStoragePlugin.h; path = OSStoragePlugin.h; sourceTree = "<group>"; };
+		88D305F9A3808E5830ED0E3B /* OSStoragePlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSStoragePlugin.m; path = OSStoragePlugin.m; sourceTree = "<group>"; };
+		58E613ECA4FE947CF6F60C66 /* OSNetworkPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSNetworkPlugin.h; path = OSNetworkPlugin.h; sourceTree = "<group>"; };
+		BD580C7AB56AB70AF06CB668 /* OSNetworkPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSNetworkPlugin.m; path = OSNetworkPlugin.m; sourceTree = "<group>"; };
+		0B86FEFE09EA8902D6AA9F8A /* OSDevicePlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSDevicePlugin.h; path = OSDevicePlugin.h; sourceTree = "<group>"; };
+		F1E2F4168B606F0121D7014D /* OSDevicePlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSDevicePlugin.m; path = OSDevicePlugin.m; sourceTree = "<group>"; };
+		F37F8EC4154EB88ACACF455C /* OSHealthPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSHealthPlugin.h; path = OSHealthPlugin.h; sourceTree = "<group>"; };
+		A3CCFCFD3E32DCDC169FD9B4 /* OSHealthPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSHealthPlugin.m; path = OSHealthPlugin.m; sourceTree = "<group>"; };
+		A3A31B6DC54B3E5893F7571A /* OSWorkspaceViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSWorkspaceViewController.h; path = OSWorkspaceViewController.h; sourceTree = "<group>"; };
+		81AF9928E51BA91EA6538DCA /* OSWorkspaceViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSWorkspaceViewController.m; path = OSWorkspaceViewController.m; sourceTree = "<group>"; };
+		47DD9C6CF469DD5F74FAB6F2 /* trip_planner.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = trip_planner.html; path = trip_planner.html; sourceTree = "<group>"; };
+		C8432811EE2D4CD1B592FE20 /* currency_weather.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = currency_weather.html; path = currency_weather.html; sourceTree = "<group>"; };
+		F8FF7E40DEA90A6AF08EC5CD /* health_pulse.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = health_pulse.html; path = health_pulse.html; sourceTree = "<group>"; };
+		C64E802250374DCF82001F21 /* trip_planner.logic.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = trip_planner.logic.js; sourceTree = "<group>"; };
+		2B567A42F46D4FDC9E3FC8DB /* currency_weather.logic.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = currency_weather.logic.js; sourceTree = "<group>"; };
+		70AFC34AF1C64D4DADD3A33F /* health_pulse.logic.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = health_pulse.logic.js; sourceTree = "<group>"; };
+		E9DEEE570B1182595FBFB60E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		71EE272164B908EA3F8D767F /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		55CBF3973F59182DA89A69ED /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		329DE854D7C34614A36979EC /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		A6E02F5067D7E610D5C10736 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		61F6A4AE0A706C792060FC47 /* HealthKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = HealthKit.framework; path = System/Library/Frameworks/HealthKit.framework; sourceTree = SDKROOT; };
+		38A007151ABE87CC01A5B6E9 /* OrbSpace.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OrbSpace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8E77D04D401874F8B5D0F6E0 /* OSAlarmPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSAlarmPlugin.h; sourceTree = "<group>"; };
+		17B4611764020A24ACC6B132 /* OSAlarmPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSAlarmPlugin.m; sourceTree = "<group>"; };
+		FD7D70926FC6ED7D3E135F7F /* OSBluetoothPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSBluetoothPlugin.h; sourceTree = "<group>"; };
+		4CB11F931C411EDD39959E7B /* OSBluetoothPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSBluetoothPlugin.m; sourceTree = "<group>"; };
+		D2020E02F84DD7B442EAD4ED /* OSCardsPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSCardsPlugin.h; sourceTree = "<group>"; };
+		E455AFD6540330C94E070A90 /* OSCardsPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSCardsPlugin.m; sourceTree = "<group>"; };
+		A52BC9747438CDB0D16B7DC1 /* OSEventPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSEventPlugin.h; sourceTree = "<group>"; };
+		6C602EF46BEC3EFCA23ECC9F /* OSEventPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSEventPlugin.m; sourceTree = "<group>"; };
+		256F772298AD04AD2E321123 /* OSMailPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSMailPlugin.h; sourceTree = "<group>"; };
+		9A59E6E2E4788D047A677529 /* OSMailPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSMailPlugin.m; sourceTree = "<group>"; };
+		4F31B74ABD9FF1109478962C /* OSMediaPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSMediaPlugin.h; sourceTree = "<group>"; };
+		D884E9BE5B03DE74FF25446C /* OSMediaPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSMediaPlugin.m; sourceTree = "<group>"; };
+		D485F0C7D51EAB9CDAD9E489 /* OSMotionPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSMotionPlugin.h; sourceTree = "<group>"; };
+		090BF36378301AA4935235FA /* OSMotionPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSMotionPlugin.m; sourceTree = "<group>"; };
+		53AF63F976531E71BB7A8A23 /* OSWebSocketPlugin.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSWebSocketPlugin.h; sourceTree = "<group>"; };
+		97F84F23D206DE76A41FFFEC /* OSWebSocketPlugin.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSWebSocketPlugin.m; sourceTree = "<group>"; };
+		0EE88AC931004FAAE0337A9B /* OSNetworkPolicy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSNetworkPolicy.h; sourceTree = "<group>"; };
+		9A5B07EEBC77BB2E3518ABB5 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		39A061BD72F27D30A4D09FDA /* CoreBluetooth.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreBluetooth.framework; path = System/Library/Frameworks/CoreBluetooth.framework; sourceTree = SDKROOT; };
+		0B74F8525539C395737A6956 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		C9EDDAFE6A4EF6D77A77EC2E /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
+		5F413487EEE635771697F98D /* ImageIO.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImageIO.framework; path = System/Library/Frameworks/ImageIO.framework; sourceTree = SDKROOT; };
+		1DF235105A97E3F74C55C59F /* MessageUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MessageUI.framework; path = System/Library/Frameworks/MessageUI.framework; sourceTree = SDKROOT; };
+		A10192EF7DFC93677F7210B1 /* PhotosUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PhotosUI.framework; path = System/Library/Frameworks/PhotosUI.framework; sourceTree = SDKROOT; };
+		29808621098B8F4DCDC13C09 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
+		1AC843A7AC8546197BB46B90 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		4B0F0CF8446A92CCD1C26C49 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		042467D2928BEC88FACA627C /* OSOrbPackage.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSOrbPackage.h; sourceTree = "<group>"; };
+		CF2AA3ED57869A9A4486371C /* OSOrbPackage.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSOrbPackage.m; sourceTree = "<group>"; };
+		0E72915DD029D1EAE14C2B4A /* OSOrbShareViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSOrbShareViewController.h; sourceTree = "<group>"; };
+		1A53E987A2EE7C6BD0A358B1 /* OSOrbShareViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSOrbShareViewController.m; sourceTree = "<group>"; };
+		F32CDA2C2387EEBF7BE0B001 /* OSLANShare.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSLANShare.h; sourceTree = "<group>"; };
+		647C6F9A7DF61F375EC81E02 /* OSLANShare.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSLANShare.m; sourceTree = "<group>"; };
+		31A0F6468741245585A66357 /* OSBLEShare.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSBLEShare.h; sourceTree = "<group>"; };
+		D3B61373CA562440F2177D1B /* OSBLEShare.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSBLEShare.m; sourceTree = "<group>"; };
+		585E4919E372A12EF1408BEC /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = System/Library/Frameworks/CoreImage.framework; sourceTree = SDKROOT; };
+		0BF444DA1BFC371DE8935A7F /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
+		401F7B775472DB243BF43DF6 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		AF78FC82E7CA59982F5D4328 /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.text-based-dylib-definition; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CA8003021206097066E984FF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7F0E249CD1EE21806AA8052F /* Foundation.framework in Frameworks */,
+				ECCEB436B003880DAE4727ED /* UIKit.framework in Frameworks */,
+				EC0EE68D647312B38478F9E2 /* WebKit.framework in Frameworks */,
+				723C631888AB498DB4D9B389 /* JavaScriptCore.framework in Frameworks */,
+				B68932B233A92921B2678536 /* UserNotifications.framework in Frameworks */,
+				6CC78D911FB3C008183FD092 /* AVFoundation.framework in Frameworks */,
+				DD507684E71E1657583C7830 /* CoreBluetooth.framework in Frameworks */,
+				33C60D0C42986954EC548C79 /* CoreMotion.framework in Frameworks */,
+				1FAF753C519C6E3A673EE0FD /* EventKit.framework in Frameworks */,
+				D4D149CA98F7F6478D1B33AE /* ImageIO.framework in Frameworks */,
+				2AE070FE93650E301E00FAD1 /* MessageUI.framework in Frameworks */,
+				5CB0F2F369193FBA8C8BAF8D /* PhotosUI.framework in Frameworks */,
+				69C884A424E4045A64D42917 /* UniformTypeIdentifiers.framework in Frameworks */,
+				5F346CD59A75FAD5E0964086 /* CoreGraphics.framework in Frameworks */,
+				BF533ECB68CA5CD4BB023C89 /* QuartzCore.framework in Frameworks */,
+				016038A6ABA596B5E3D7ABD1 /* CoreImage.framework in Frameworks */,
+				EDBC5AF7C94BB1D990FA0B19 /* Network.framework in Frameworks */,
+				AE5365CB8F0142071827B50A /* Security.framework in Frameworks */,
+				FB569F2627C980D6B15E08DB /* libz.tbd in Frameworks */,
+				022616F4A7BEDE4A0F16727B /* HealthKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1C48CE29E4E135EE62951B22 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				CB79AC2EDE37605016FCFB62 /* main.m */,
+				E09B1A8050B06105CADC8432 /* OSAppDelegate.h */,
+				25B1AF83780903F6924DBD4D /* OSAppDelegate.m */,
+				415553E297037FFF338C050C /* OSSceneDelegate.h */,
+				915B7257FD826992DCD20C76 /* OSSceneDelegate.m */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5619E268CFFE28118C19FC6A /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				41D3B8310FAFECFBB479A1E5 /* Info.plist */,
+				529CEEF58468F3778F29192B /* OrbSpace.entitlements */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		E917FBBF853F9047D8F63A33 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				DC92C670686E3541E23B47E5 /* OSAppManifest.h */,
+				8DDA72AB2D1BC641D92292EB /* OSAppManifest.m */,
+				AD13302A8D8A0708BC5F1BBB /* OSSandboxViewController.h */,
+				7345CE2192753CF4931A1F1F /* OSSandboxViewController.m */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		05E1B6709B573B6A023CF54D /* Bridge */ = {
+			isa = PBXGroup;
+			children = (
+				544AD24EBDB0B085D795B902 /* OSBridgeHub.h */,
+				6BC345F9FFFC522570B16F2D /* OSBridgeHub.m */,
+				B30E090B7BA100D3D5EB1AC6 /* OSBridgePluginProtocol.h */,
+				B81E1BB745FC43F4AB087116 /* OSLogicRuntime.h */,
+				91DA3B0342F140949D27F521 /* OSLogicRuntime.m */,
+				2DA80A2751DB3CED45A32C20 /* OSInjectedSDK.js */,
+				98BDEB652DB0444DA9E8530D /* OSInjectedViewSDK.js */,
+			);
+			path = Bridge;
+			sourceTree = "<group>";
+		};
+		C16AD2C077E9DAF557662597 /* Plugins */ = {
+			isa = PBXGroup;
+			children = (
+				25737CCDBC3B481E922E2D00 /* OSStoragePlugin.h */,
+				88D305F9A3808E5830ED0E3B /* OSStoragePlugin.m */,
+				58E613ECA4FE947CF6F60C66 /* OSNetworkPlugin.h */,
+				BD580C7AB56AB70AF06CB668 /* OSNetworkPlugin.m */,
+				0B86FEFE09EA8902D6AA9F8A /* OSDevicePlugin.h */,
+				F1E2F4168B606F0121D7014D /* OSDevicePlugin.m */,
+				F37F8EC4154EB88ACACF455C /* OSHealthPlugin.h */,
+				8E77D04D401874F8B5D0F6E0 /* OSAlarmPlugin.h */,
+				17B4611764020A24ACC6B132 /* OSAlarmPlugin.m */,
+				FD7D70926FC6ED7D3E135F7F /* OSBluetoothPlugin.h */,
+				4CB11F931C411EDD39959E7B /* OSBluetoothPlugin.m */,
+				D2020E02F84DD7B442EAD4ED /* OSCardsPlugin.h */,
+				E455AFD6540330C94E070A90 /* OSCardsPlugin.m */,
+				A52BC9747438CDB0D16B7DC1 /* OSEventPlugin.h */,
+				6C602EF46BEC3EFCA23ECC9F /* OSEventPlugin.m */,
+				256F772298AD04AD2E321123 /* OSMailPlugin.h */,
+				9A59E6E2E4788D047A677529 /* OSMailPlugin.m */,
+				4F31B74ABD9FF1109478962C /* OSMediaPlugin.h */,
+				D884E9BE5B03DE74FF25446C /* OSMediaPlugin.m */,
+				D485F0C7D51EAB9CDAD9E489 /* OSMotionPlugin.h */,
+				090BF36378301AA4935235FA /* OSMotionPlugin.m */,
+				53AF63F976531E71BB7A8A23 /* OSWebSocketPlugin.h */,
+				97F84F23D206DE76A41FFFEC /* OSWebSocketPlugin.m */,
+				0EE88AC931004FAAE0337A9B /* OSNetworkPolicy.h */,
+				A3CCFCFD3E32DCDC169FD9B4 /* OSHealthPlugin.m */,
+			);
+			path = Plugins;
+			sourceTree = "<group>";
+		};
+		980EDCE10CCE622B83FA39C9 /* Sharing */ = {
+			isa = PBXGroup;
+			children = (
+				042467D2928BEC88FACA627C /* OSOrbPackage.h */,
+				CF2AA3ED57869A9A4486371C /* OSOrbPackage.m */,
+				0E72915DD029D1EAE14C2B4A /* OSOrbShareViewController.h */,
+				1A53E987A2EE7C6BD0A358B1 /* OSOrbShareViewController.m */,
+				F32CDA2C2387EEBF7BE0B001 /* OSLANShare.h */,
+				647C6F9A7DF61F375EC81E02 /* OSLANShare.m */,
+				31A0F6468741245585A66357 /* OSBLEShare.h */,
+				D3B61373CA562440F2177D1B /* OSBLEShare.m */,
+			);
+			path = Sharing;
+			sourceTree = "<group>";
+		};
+		410188F9DC6E499FEC68BCF6 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				E917FBBF853F9047D8F63A33 /* Engine */,
+				05E1B6709B573B6A023CF54D /* Bridge */,
+				980EDCE10CCE622B83FA39C9 /* Sharing */,
+				C16AD2C077E9DAF557662597 /* Plugins */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		3E84BE39BF35B88E7410F977 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				A3A31B6DC54B3E5893F7571A /* OSWorkspaceViewController.h */,
+				81AF9928E51BA91EA6538DCA /* OSWorkspaceViewController.m */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		8F50B64447A4F9EBB6614889 /* StarterCards */ = {
+			isa = PBXGroup;
+			children = (
+				47DD9C6CF469DD5F74FAB6F2 /* trip_planner.html */,
+				C64E802250374DCF82001F21 /* trip_planner.logic.js */,
+				C8432811EE2D4CD1B592FE20 /* currency_weather.html */,
+				2B567A42F46D4FDC9E3FC8DB /* currency_weather.logic.js */,
+				F8FF7E40DEA90A6AF08EC5CD /* health_pulse.html */,
+				70AFC34AF1C64D4DADD3A33F /* health_pulse.logic.js */,
+			);
+			path = StarterCards;
+			sourceTree = "<group>";
+		};
+		A024F06580C79B7582C3806A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				8F50B64447A4F9EBB6614889 /* StarterCards */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E9DEEE570B1182595FBFB60E /* Foundation.framework */,
+				71EE272164B908EA3F8D767F /* UIKit.framework */,
+				55CBF3973F59182DA89A69ED /* WebKit.framework */,
+				329DE854D7C34614A36979EC /* JavaScriptCore.framework */,
+				A6E02F5067D7E610D5C10736 /* UserNotifications.framework */,
+				9A5B07EEBC77BB2E3518ABB5 /* AVFoundation.framework */,
+				39A061BD72F27D30A4D09FDA /* CoreBluetooth.framework */,
+				0B74F8525539C395737A6956 /* CoreMotion.framework */,
+				C9EDDAFE6A4EF6D77A77EC2E /* EventKit.framework */,
+				5F413487EEE635771697F98D /* ImageIO.framework */,
+				1DF235105A97E3F74C55C59F /* MessageUI.framework */,
+				A10192EF7DFC93677F7210B1 /* PhotosUI.framework */,
+				29808621098B8F4DCDC13C09 /* UniformTypeIdentifiers.framework */,
+				1AC843A7AC8546197BB46B90 /* CoreGraphics.framework */,
+				4B0F0CF8446A92CCD1C26C49 /* QuartzCore.framework */,
+				585E4919E372A12EF1408BEC /* CoreImage.framework */,
+				0BF444DA1BFC371DE8935A7F /* Network.framework */,
+				401F7B775472DB243BF43DF6 /* Security.framework */,
+				AF78FC82E7CA59982F5D4328 /* libz.tbd */,
+				61F6A4AE0A706C792060FC47 /* HealthKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				38A007151ABE87CC01A5B6E9 /* OrbSpace.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		979503E8CF81A893D479C3B9 /* OrbSpace */ = {
+			isa = PBXGroup;
+			children = (
+				1C48CE29E4E135EE62951B22 /* App */,
+				5619E268CFFE28118C19FC6A /* Config */,
+				410188F9DC6E499FEC68BCF6 /* Core */,
+				3E84BE39BF35B88E7410F977 /* Home */,
+				A024F06580C79B7582C3806A /* Resources */,
+				2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			name = OrbSpace;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E8A3AD980EC179856012B7E /* OrbSpace */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7EC905F8CC39773208D494E5 /* Build configuration list for PBXNativeTarget OrbSpace */;
+			buildPhases = (
+				28BE49E1E42D704C38EEA420 /* Sources */,
+				CA8003021206097066E984FF /* Frameworks */,
+				E26E44B743A848DED8844ED9 /* Resources */,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = OrbSpace;
+			productName = OrbSpace;
+			productReference = 38A007151ABE87CC01A5B6E9 /* OrbSpace.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = { LastUpgradeCheck = 1620; };
+			buildConfigurationList = A046C4746EBC52F173621169 /* Build configuration list for PBXProject OrbSpace */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh-Hans;
+			hasScannedForEncodings = 0;
+			knownRegions = ("zh-Hans", en, Base);
+			mainGroup = 979503E8CF81A893D479C3B9 /* OrbSpace */;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E8A3AD980EC179856012B7E /* OrbSpace */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E26E44B743A848DED8844ED9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C4B2C3ECCA909C34C5B80A4 /* OSInjectedSDK.js in Resources */,
+				A57429C3D5BD4A67B21932AA /* OSInjectedViewSDK.js in Resources */,
+				B29858C16EBC5B8D5AB476DF /* trip_planner.html in Resources */,
+				5C483759A5464B00B6711A01 /* trip_planner.logic.js in Resources */,
+				7957DD92139B04D0C50C107A /* currency_weather.html in Resources */,
+				022CCE768B724766B24A53A1 /* currency_weather.logic.js in Resources */,
+				B7DB1479CFD1612E5467830B /* health_pulse.html in Resources */,
+				19614308005B4368ACE77F6E /* health_pulse.logic.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		28BE49E1E42D704C38EEA420 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6241E76F76D26602524F1F16 /* main.m in Sources */,
+				C05E2B4495B75E27FD4C8CE0 /* OSAppDelegate.m in Sources */,
+				75EBC07140D59F7FCF543D1A /* OSSceneDelegate.m in Sources */,
+				E093BBC8B973DA654581703D /* OSAppManifest.m in Sources */,
+				3CA8FA42E91361788DFB270A /* OSSandboxViewController.m in Sources */,
+				229F094CE387779751515B95 /* OSBridgeHub.m in Sources */,
+				14FD568C05EA4660A6988421 /* OSLogicRuntime.m in Sources */,
+				CCCC850FB6DBA357BEFDBC2B /* OSStoragePlugin.m in Sources */,
+				5480E315074E768FC3F58FF0 /* OSNetworkPlugin.m in Sources */,
+				6C28EB49129F7EF3F9D30EB3 /* OSDevicePlugin.m in Sources */,
+				CC3C6968B162C5A618F022A9 /* OSHealthPlugin.m in Sources */,
+				7DBEC8320BC9AC2381F0E7A6 /* OSAlarmPlugin.m in Sources */,
+				2DE0729B9A99B04200DBE6DA /* OSBluetoothPlugin.m in Sources */,
+				0F2C336584009A0F456893DD /* OSCardsPlugin.m in Sources */,
+				012A276357D0BA602FBE9FBC /* OSEventPlugin.m in Sources */,
+				E4B62BB720D1575B09F239F5 /* OSMailPlugin.m in Sources */,
+				EC2A8E98E253D108B8450062 /* OSMediaPlugin.m in Sources */,
+				574972E28AAA20D83FB4F2C7 /* OSMotionPlugin.m in Sources */,
+				77E0F302AA59FC1C4A169527 /* OSWebSocketPlugin.m in Sources */,
+				64E37887F6BD9D68ACA05472 /* OSOrbPackage.m in Sources */,
+				72557E5BFB43822935F75592 /* OSOrbShareViewController.m in Sources */,
+				16D575D0670ED6D3A948B079 /* OSLANShare.m in Sources */,
+				AED0D42871E76A4B004B980E /* OSBLEShare.m in Sources */,
+				7724A21E7040631BE3A67BC7 /* OSWorkspaceViewController.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		BFBDD16CEA5DF8850AE7B6A8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Home",
+					"$(SRCROOT)/Core/Engine",
+					"$(SRCROOT)/Core/Bridge",
+					"$(SRCROOT)/Core/Plugins",
+					"$(SRCROOT)/Core/Sharing",
+				);
+				INFOPLIST_FILE = Config/Info.plist;
+				MARKETING_VERSION = 1.0;
+				ORBSPACE_HEALTHKIT_ENABLED = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orbspace.mvp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FE1568F1BC7023D09E8AE765 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/Home",
+					"$(SRCROOT)/Core/Engine",
+					"$(SRCROOT)/Core/Bridge",
+					"$(SRCROOT)/Core/Plugins",
+					"$(SRCROOT)/Core/Sharing",
+				);
+				INFOPLIST_FILE = Config/Info.plist;
+				MARKETING_VERSION = 1.0;
+				ORBSPACE_HEALTHKIT_ENABLED = NO;
+				PRODUCT_BUNDLE_IDENTIFIER = com.orbspace.mvp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9D90B424E03021A13F7B1023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		05F9C516A5B17F1A634EDC82 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7EC905F8CC39773208D494E5 /* Build configuration list for PBXNativeTarget OrbSpace */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BFBDD16CEA5DF8850AE7B6A8 /* Debug */,
+				FE1568F1BC7023D09E8AE765 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A046C4746EBC52F173621169 /* Build configuration list for PBXProject OrbSpace */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D90B424E03021A13F7B1023 /* Debug */,
+				05F9C516A5B17F1A634EDC82 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}

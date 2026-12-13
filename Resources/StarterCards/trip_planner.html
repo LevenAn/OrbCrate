@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>旅行心愿单</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --canvas: #f5f1e8; --paper: #fffcf5; --ink: #28231e; --muted: #645b50;
+      --line: #ded4c2; --green: #244836; --soft-green: #d8e8d3; --on-green: #f9fff3;
+      --error: #9c3527;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #191a17; --paper: #242620; --ink: #f6f0e3; --muted: #c4bbaa;
+        --line: #41443b; --green: #bfe2b8; --soft-green: #3c5140; --on-green: #172b1d;
+        --error: #ffab98;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 1rem/1.5 -apple-system, system-ui, sans-serif; }
+    main { max-width: 40rem; margin: auto; padding: 1.1rem 1rem 2rem; }
+    h1, h2, p { margin: 0; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
+      justify-content: flex-end; min-height: 14rem; border-radius: 1.75rem; padding: 1.4rem;
+      background: #214434; color: #f8f5df;
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1; width: 19rem; height: 19rem; right: -6rem; top: -9rem;
+      border-radius: 47% 53% 45% 55%; transform: rotate(28deg);
+      background: repeating-radial-gradient(ellipse at 45% 60%, #7d9a79 0 1px, transparent 2px 14px);
+      opacity: .7;
+      mask-image: linear-gradient(#000 42%, transparent);
+    }
+    .hero h1 { max-width: 12ch; font-family: Georgia, "Songti SC", serif; font-size: clamp(2.1rem, 8vw, 3.35rem); line-height: 1.08; }
+    .hero p { margin-top: .55rem; color: #d6e3cc; }
+    .panel { margin-top: .8rem; border: 1px solid var(--line); border-radius: 1.35rem; background: var(--paper); padding: 1rem; }
+    label, h2 { display: block; font-size: 1rem; font-weight: 700; }
+    form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+    label { grid-column: 1 / -1; }
+    input, button { min-height: 2.8rem; border-radius: .8rem; font: inherit; }
+    input { min-width: 0; border: 1px solid var(--line); background: var(--canvas); color: var(--ink); padding: .55rem .7rem; }
+    button { border: 1px solid transparent; padding: .5rem .75rem; background: var(--soft-green); color: var(--ink); font-weight: 650; }
+    button:disabled { opacity: .6; }
+    button.primary, button[aria-pressed="true"] { background: var(--green); color: var(--on-green); }
+    .caption, #empty { color: var(--muted); font-size: .88rem; }
+    ul { margin: .65rem 0 0; padding: 0; list-style: none; }
+    li { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; padding: .65rem 0; border-top: 1px solid var(--line); }
+    li:last-child { padding-bottom: 0; }
+    li strong { flex: 1 1 8ch; overflow-wrap: anywhere; }
+    li .remove { padding-inline: .55rem; background: transparent; color: var(--muted); }
+    #status { min-height: 1.5rem; margin: .6rem .15rem 0; color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+    #status[data-error="true"] { color: var(--error); }
+    :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>旅行心愿单</h1>
+      <p>记下想去的地方，为下一站投一票。</p>
+    </header>
+    <form id="form" class="panel">
+      <label for="destination">新目的地</label>
+      <input id="destination" maxlength="32" placeholder="例如：清迈" required>
+      <button class="primary" id="add" type="submit" disabled>添加</button>
+    </form>
+    <section class="panel" aria-labelledby="list-title">
+      <h2 id="list-title">候选目的地</h2>
+      <p class="caption">你有一票，可以改投或撤回。</p>
+      <ul id="list"></ul>
+      <p id="empty" hidden>心愿单还没有目的地。</p>
+    </section>
+    <p id="status" role="status">正在读取心愿单</p>
+  </main>
+  <script>
+    'use strict';
+    const form = document.querySelector('#form');
+    const input = document.querySelector('#destination');
+    const addButton = document.querySelector('#add');
+    const list = document.querySelector('#list');
+    const empty = document.querySelector('#empty');
+    const status = document.querySelector('#status');
+    let ready = false;
+    let busy = false;
+
+    function showStatus(message, error = false) {
+      status.textContent = message;
+      status.dataset.error = String(error);
+    }
+
+    function render(view) {
+      const active = document.activeElement;
+      const focusedAction = list.contains(active) ? active.dataset.action : null;
+      const focusedPlace = focusedAction ? active.dataset.place : null;
+      const items = document.createDocumentFragment();
+      let focusedButton;
+      for (const place of view.places) {
+        const item = document.createElement('li');
+        const name = document.createElement('strong');
+        const vote = document.createElement('button');
+        const remove = document.createElement('button');
+        const selected = view.vote === place.id;
+        name.textContent = place.name;
+        vote.type = remove.type = 'button';
+        vote.dataset.action = 'vote';
+        remove.dataset.action = 'remove';
+        vote.dataset.place = remove.dataset.place = place.id;
+        vote.textContent = selected ? '撤回' : '投一票';
+        vote.setAttribute('aria-pressed', String(selected));
+        vote.setAttribute('aria-label', (selected ? '撤回投票 ' : '投票给 ') + place.name);
+        remove.className = 'remove';
+        remove.textContent = '移除';
+        remove.setAttribute('aria-label', '移除 ' + place.name);
+        if (place.id === focusedPlace) focusedButton = focusedAction === 'vote' ? vote : remove;
+        item.append(name, vote, remove);
+        items.append(item);
+      }
+      list.replaceChildren(items);
+      empty.hidden = view.places.length !== 0;
+      if (focusedButton) focusedButton.focus({preventScroll: true});
+      showStatus(view.message);
+    }
+
+    function updateControls() {
+      const disabled = busy || !ready;
+      addButton.disabled = disabled;
+      input.disabled = disabled;
+      list.querySelectorAll('button').forEach(button => { button.disabled = disabled; });
+      form.setAttribute('aria-busy', String(busy));
+    }
+
+    async function dispatch(event, payload = {}) {
+      if (busy) return;
+      busy = true;
+      updateControls();
+      try {
+        const view = await OrbView.dispatch(event, payload);
+        render(view);
+        ready = true;
+        if (event === 'add') input.value = '';
+      } catch (error) {
+        showStatus(event === 'init' ? '读取失败：' + error.message + '。检查卡片权限后重新打开。' : error.message, true);
+      } finally {
+        busy = false;
+        updateControls();
+      }
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (ready) dispatch('add', {name: input.value});
+    });
+    list.addEventListener('click', event => {
+      const button = event.target.closest('button[data-action]');
+      if (ready && button) dispatch(button.dataset.action, {id: button.dataset.place});
+    });
+    dispatch('init');
+  </script>
+</body>
+</html>

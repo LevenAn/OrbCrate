@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>今日活动概览</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --canvas: #f6f0f2; --paper: #fffbfc; --ink: #2c2029; --muted: #695465;
+      --line: #e3d5dd; --rose: #8a315c; --on-rose: #fff; --green: #236253;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --canvas: #1d171d; --paper: #28202a; --ink: #fbf0f6; --muted: #d2bccb;
+        --line: #493949; --rose: #ffb4d0; --on-rose: #43112b; --green: #97dfc7;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--canvas); color: var(--ink); font: 1rem/1.5 -apple-system, system-ui, sans-serif; }
+    main { max-width: 40rem; margin: auto; padding: 1.1rem 1rem 2rem; }
+    h1, h2, p { margin: 0; }
+    header {
+      display: grid; align-content: end; gap: .3rem; min-height: 11rem; isolation: isolate;
+      position: relative; overflow: hidden; padding: 1.25rem; border-radius: 1.6rem;
+      color: #fff3fa; background: linear-gradient(140deg, #51243e, #803759);
+    }
+    header::before {
+      content: ""; position: absolute; z-index: -1; top: -2.8rem; right: -2.8rem; width: 14rem; height: 14rem;
+      border-radius: 50%; opacity: .65;
+      background: repeating-radial-gradient(circle, #f8bbd0 0 2px, transparent 3px 23px);
+      mask-image: linear-gradient(155deg, #000 36%, transparent 77%);
+    }
+    header p { color: #ffd0e4; }
+    h1 { font-size: clamp(1.6rem, 7.3vw, 2.75rem); line-height: 1.15; }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .7rem; }
+    .metric { padding: .9rem; background: var(--paper); border: 1px solid var(--line); border-radius: 1.25rem; }
+    .metric h2 { font-size: .94rem; }
+    .metric p { color: var(--muted); font-size: .81rem; }
+    .metric strong {
+      display: block; margin: .35rem 0; font-variant-numeric: tabular-nums; letter-spacing: -.04em;
+      font-size: clamp(1.7rem, 7vw, 2.6rem); line-height: 1.1; overflow-wrap: anywhere;
+    }
+    .metric:first-child strong { color: var(--green); }
+    .metric:last-child strong { color: var(--rose); }
+    #message {
+      margin-top: .75rem; min-height: 3.7rem; color: var(--muted); font-size: .9rem;
+      overflow-wrap: anywhere;
+    }
+    button {
+      width: 100%; min-height: 2.85rem; border: 0; border-radius: .9rem; padding: .55rem 1rem;
+      background: var(--rose); color: var(--on-rose); font: inherit; font-weight: 650;
+    }
+    button:disabled { opacity: .65; }
+    :focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
+    @media (max-width: 17rem) { .metrics { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p id="date"></p>
+      <h1>今日活动概览</h1>
+    </header>
+    <section class="metrics" aria-label="Apple 健康今日数据">
+      <article class="metric">
+        <h2>累计步数</h2>
+        <strong id="steps">—</strong>
+        <p>步</p>
+      </article>
+      <article class="metric">
+        <h2>平均心率</h2>
+        <strong id="heart">—</strong>
+        <p>次／分钟</p>
+      </article>
+    </section>
+    <p id="message" role="status">首次读取时，在右上角「权限」开启健康数据，然后按下方按钮。</p>
+    <button type="button" id="read">读取 Apple 健康</button>
+  </main>
+  <script>
+    'use strict';
+    const read = document.querySelector('#read');
+    const date = document.querySelector('#date');
+    const message = document.querySelector('#message');
+    const steps = document.querySelector('#steps');
+    const heart = document.querySelector('#heart');
+
+    async function dispatch(event) {
+      read.disabled = true;
+      if (event === 'read') {
+        steps.textContent = heart.textContent = '—';
+        message.textContent = '正在读取今天的健康数据';
+      }
+      try {
+        const view = await OrbView.dispatch(event, {});
+        date.textContent = view.date;
+        steps.textContent = view.steps;
+        heart.textContent = view.heart;
+        message.textContent = view.message;
+      } catch (error) {
+        message.textContent = error.message;
+      } finally {
+        read.disabled = false;
+        if (event === 'read') read.textContent = '重新读取';
+      }
+    }
+
+    read.addEventListener('click', () => dispatch('read'));
+    dispatch('init');
+  </script>
+</body>
+</html>
