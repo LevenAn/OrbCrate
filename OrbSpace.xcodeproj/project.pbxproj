@@ -6,6 +6,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B7B5DA7230D141F28F6FD101 /* OSAIConfiguration.m in Sources */ = {isa = PBXBuildFile; fileRef = B7B5DA7230D141F28F6FD105 /* OSAIConfiguration.m */; };
+		B7B5DA7230D141F28F6FD102 /* OSAICardGenerator.m in Sources */ = {isa = PBXBuildFile; fileRef = B7B5DA7230D141F28F6FD107 /* OSAICardGenerator.m */; };
+		B7B5DA7230D141F28F6FD103 /* OSAISettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = B7B5DA7230D141F28F6FD109 /* OSAISettingsViewController.m */; };
 		6241E76F76D26602524F1F16 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = CB79AC2EDE37605016FCFB62 /* main.m */; };
 		C05E2B4495B75E27FD4C8CE0 /* OSAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 25B1AF83780903F6924DBD4D /* OSAppDelegate.m */; };
 		75EBC07140D59F7FCF543D1A /* OSSceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 915B7257FD826992DCD20C76 /* OSSceneDelegate.m */; };
@@ -61,6 +64,12 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		B7B5DA7230D141F28F6FD104 /* OSAIConfiguration.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSAIConfiguration.h; sourceTree = "<group>"; };
+		B7B5DA7230D141F28F6FD105 /* OSAIConfiguration.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSAIConfiguration.m; sourceTree = "<group>"; };
+		B7B5DA7230D141F28F6FD106 /* OSAICardGenerator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSAICardGenerator.h; sourceTree = "<group>"; };
+		B7B5DA7230D141F28F6FD107 /* OSAICardGenerator.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSAICardGenerator.m; sourceTree = "<group>"; };
+		B7B5DA7230D141F28F6FD108 /* OSAISettingsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OSAISettingsViewController.h; sourceTree = "<group>"; };
+		B7B5DA7230D141F28F6FD109 /* OSAISettingsViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OSAISettingsViewController.m; sourceTree = "<group>"; };
 		CB79AC2EDE37605016FCFB62 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = main.m; sourceTree = "<group>"; };
 		E09B1A8050B06105CADC8432 /* OSAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OSAppDelegate.h; path = OSAppDelegate.h; sourceTree = "<group>"; };
 		25B1AF83780903F6924DBD4D /* OSAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = OSAppDelegate.m; path = OSAppDelegate.m; sourceTree = "<group>"; };
@@ -267,11 +276,23 @@
 			path = Sharing;
 			sourceTree = "<group>";
 		};
+		B7B5DA7230D141F28F6FD110 /* AI */ = {
+			isa = PBXGroup;
+			children = (
+				B7B5DA7230D141F28F6FD104 /* OSAIConfiguration.h */,
+				B7B5DA7230D141F28F6FD105 /* OSAIConfiguration.m */,
+				B7B5DA7230D141F28F6FD106 /* OSAICardGenerator.h */,
+				B7B5DA7230D141F28F6FD107 /* OSAICardGenerator.m */,
+			);
+			path = AI;
+			sourceTree = "<group>";
+		};
 		410188F9DC6E499FEC68BCF6 /* Core */ = {
 			isa = PBXGroup;
 			children = (
 				E917FBBF853F9047D8F63A33 /* Engine */,
 				05E1B6709B573B6A023CF54D /* Bridge */,
+				B7B5DA7230D141F28F6FD110 /* AI */,
 				980EDCE10CCE622B83FA39C9 /* Sharing */,
 				C16AD2C077E9DAF557662597 /* Plugins */,
 			);
@@ -283,6 +304,8 @@
 			children = (
 				A3A31B6DC54B3E5893F7571A /* OSWorkspaceViewController.h */,
 				81AF9928E51BA91EA6538DCA /* OSWorkspaceViewController.m */,
+				B7B5DA7230D141F28F6FD108 /* OSAISettingsViewController.h */,
+				B7B5DA7230D141F28F6FD109 /* OSAISettingsViewController.m */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -443,6 +466,9 @@
 				16D575D0670ED6D3A948B079 /* OSLANShare.m in Sources */,
 				AED0D42871E76A4B004B980E /* OSBLEShare.m in Sources */,
 				7724A21E7040631BE3A67BC7 /* OSWorkspaceViewController.m in Sources */,
+				B7B5DA7230D141F28F6FD101 /* OSAIConfiguration.m in Sources */,
+				B7B5DA7230D141F28F6FD102 /* OSAICardGenerator.m in Sources */,
+				B7B5DA7230D141F28F6FD103 /* OSAISettingsViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -458,6 +484,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Home",
+					"$(SRCROOT)/Core/AI",
 					"$(SRCROOT)/Core/Engine",
 					"$(SRCROOT)/Core/Bridge",
 					"$(SRCROOT)/Core/Plugins",
@@ -482,6 +509,7 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Home",
+					"$(SRCROOT)/Core/AI",
 					"$(SRCROOT)/Core/Engine",
 					"$(SRCROOT)/Core/Bridge",
 					"$(SRCROOT)/Core/Plugins",

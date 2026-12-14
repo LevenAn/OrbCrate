@@ -30,9 +30,15 @@ xcodebuild -project OrbSpace/OrbSpace.xcodeproj -scheme OrbSpace \
 - **导入**。点工作台右上角 `+` →「导入 .orb 或 HTML」。HTML 继续走原有的源码编辑和保存流程，`.orb` 校验后经确认导入为新卡。
 - **Remix**。从卡片胶囊菜单选择 **Remix**，编辑名称与 HTML，保存为有独立 `appId`、权限开关和存储空间的副本。内置卡片的 Remix 继续引用同一份随 App 发布的业务脚本。
 - **分享**。胶囊菜单的「分享 HTML」通过系统分享面板导出源码。双运行时卡片导出时会内联业务脚本与兼容适配器。重新导入后通过旧 WebView Bridge 运行，并按导入流程授权。卡片状态与权限配置留在本机。
-- **底部 AI 输入框**。默认打开带需求文字的本地源码草稿。接入服务时，在 `OSSceneDelegate` 创建 `OSWorkspaceViewController` 后设置 `generateCard` block。向生成服务传入 `prompt`，调用 `completion(title, html, error)` 返回 UTF-8 HTML，用户检查并保存后再运行。生成操作最多等待 45 秒。项目默认没有绑定模型服务。
+- **底部 AI 输入框**。在工作台左上角打开「AI 设置」，选择 OpenAI、Claude 或 DeepSeek，填写该服务商的 API Key 和模型 ID，点「保存」。回到工作台提交需求，在源码编辑器检查生成的单文件 HTML，保存后即可运行和导出 `.orb`。未配置密钥时仍可打开本地草稿。
 
 导入和生成的卡片默认声明本地存储。在编辑器的盾牌菜单中可声明其他卡片能力，再从运行页面的胶囊菜单逐项授权。本地存储和固定白名单的公共 API 保留原有默认权限。可配置 HTTPS、WebSocket、照片、相机、日历、提醒事项、卡片、邮件、陀螺仪、蓝牙、定时通知和系统交互需要用户主动开启。健康能力来自内置健康卡片及其 Remix，健康卡片的编辑器不提供额外的能力声明。分享后重新导入的 HTML 使用导入权限规则。
+
+## 使用自己的 AI API Key
+
+- 三家服务商的密钥和模型 ID 独立保存。保存某家配置时，该服务商会成为当前选择。已保存的密钥显示为状态，留空保留，可在同一页单独删除。
+- 密钥存于本机 Keychain。生成时，宿主直连所选服务商的官方 HTTPS API，发送需求和认证所需的密钥。卡片 JavaScript、Bridge 和导出的 `.orb` 无法访问密钥。请求使用用户自己的 API 账户额度。
+- 当前生成产物走单文件 HTML 兼容入口，默认只声明本地存储。宿主仍可通过 `OSWorkspaceViewController.generateCard` 注入自己的生成器，供现有集成使用。
 
 ## 在真机启用 HealthKit
 

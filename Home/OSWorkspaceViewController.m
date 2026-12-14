@@ -1,4 +1,7 @@
 #import "OSWorkspaceViewController.h"
+#import "OSAICardGenerator.h"
+#import "OSAIConfiguration.h"
+#import "OSAISettingsViewController.h"
 #import "OSAppManifest.h"
 #import "OSSandboxViewController.h"
 #import "OSBridgeHub.h"
@@ -238,6 +241,7 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
     NSMutableArray<OSAppManifest *> *_starters;
     NSMutableArray<OSAppManifest *> *_saved;
     NSMutableDictionary<NSString *, NSString *> *_starterCaptions;
+    OSAIConfiguration *_aiConfiguration;
     NSUUID *_generationID;
     NSMutableArray *_pendingOrbImports;
     BOOL _orbImportOverflow;
@@ -253,6 +257,10 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
     [super viewDidLoad];
     self.navigationItem.title = @"OrbSpace";
     self.view.backgroundColor = OSAdaptiveColor([UIColor colorWithRed:0.98 green:0.97 blue:1 alpha:1], UIColor.systemBackgroundColor);
+    _aiConfiguration = [OSAIConfiguration new];
+    self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"gearshape"]
+        style:UIBarButtonItemStylePlain target:self action:@selector(showAISettings)];
+    self.navigationItem.leftBarButtonItem.accessibilityLabel = @"AI 设置";
     [self loadLibrary];
     [self configureAddMenu];
 
@@ -507,7 +515,7 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
     NSURL *url = urls.firstObject;
     if (!url) return;
     if ([url.pathExtension.lowercaseString isEqualToString:@"orb"]) {
-        [self afterDismissPicker:controller perform:^{ [self openOrbPackageAtURL:url]; }];
+        [self afterDismissController:controller perform:^{ [self openOrbPackageAtURL:url]; }];
         return;
     }
     BOOL scoped = [url startAccessingSecurityScopedResource];
@@ -524,10 +532,10 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
         [self editTitle:@"导入 HTML" name:url.URLByDeletingPathExtension.lastPathComponent html:html
             prompt:nil icon:@"doc.text" permissions:@[@"storage"] logicResource:nil];
     };
-    [self afterDismissPicker:controller perform:showResult];
+    [self afterDismissController:controller perform:showResult];
 }
 
-- (void)afterDismissPicker:(UIDocumentPickerViewController *)controller perform:(void (^)(void))showResult {
+- (void)afterDismissController:(UIViewController *)controller perform:(void (^)(void))showResult {
     id<UIViewControllerTransitionCoordinator> transition = controller.transitionCoordinator;
     if (controller.isBeingDismissed && transition &&
         [transition animateAlongsideTransition:nil completion:^(id<UIViewControllerTransitionCoordinatorContext> context) {
@@ -535,7 +543,7 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
         }]) {
         return;
     }
-    if (self.presentedViewController == controller) [controller dismissViewControllerAnimated:YES completion:showResult];
+    if (controller && self.presentedViewController == controller) [controller dismissViewControllerAnimated:YES completion:showResult];
     else dispatch_async(dispatch_get_main_queue(), showResult);
 }
 
@@ -589,7 +597,8 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
 }
 
 - (void)presentPendingOrb {
-    if (!self.viewIfLoaded.window || self.presentedViewController || _presentingOrbImport) return;
+    if (!self.viewIfLoaded.window || (self.navigationController && self.navigationController.topViewController != self) ||
+        self.presentedViewController || _presentingOrbImport || _generationID) return;
     id entry = _pendingOrbImports.firstObject;
     if (entry) [_pendingOrbImports removeObjectAtIndex:0];
     else if (_orbImportOverflow) {
@@ -656,6 +665,22 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
     return NO;
 }
 
+- (void)showAISettings {
+    if (_generationID) return;
+    [_prompt resignFirstResponder];
+    OSAISettingsViewController *settings = [[OSAISettingsViewController alloc] initWithConfiguration:_aiConfiguration];
+    [self.navigationController pushViewController:settings animated:YES];
+}
+
+- (void)openDraftForPrompt:(NSString *)prompt {
+    NSString *html = @"<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n"
+        "<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
+        "<style>body{font:1rem system-ui;margin:2rem;color-scheme:light dark}</style>\n"
+        "</head>\n<body><h1>我的微应用</h1></body>\n</html>";
+    [self editTitle:@"新建卡片草稿" name:@"我的微应用" html:html prompt:prompt icon:@"sparkles"
+        permissions:@[@"storage"] logicResource:nil];
+}
+
 - (void)submitPrompt {
     NSString *prompt = [_prompt.text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
     if (_generationID || !prompt.length) return;
@@ -664,18 +689,44 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
         return;
     }
     [_prompt resignFirstResponder];
-    if (!self.generateCard) {
-        NSString *html = @"<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n"
-            "<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n"
-            "<style>body{font:1rem system-ui;margin:2rem;color-scheme:light dark}</style>\n"
-            "</head>\n<body><h1>我的微应用</h1></body>\n</html>";
-        [self editTitle:@"新建卡片草稿" name:@"我的微应用" html:html prompt:prompt icon:@"sparkles"
-            permissions:@[@"storage"] logicResource:nil];
-        return;
+    OSCardGenerator generator = self.generateCard;
+    NSTimeInterval timeout = generator ? 45 : 90;
+    if (!generator) {
+        OSAIProvider provider = _aiConfiguration.selectedProvider;
+        NSError *keychainError = nil;
+        NSString *apiKey = [_aiConfiguration APIKeyForProvider:provider error:&keychainError];
+        if (keychainError) {
+            OSShowMessage(self, @"无法读取 API Key", keychainError.localizedDescription);
+            return;
+        }
+        if (!apiKey) {
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"尚未配置 API Key"
+                message:@"在 AI 设置中选择服务商并保存自己的 API Key，即可生成卡片。"
+                preferredStyle:UIAlertControllerStyleAlert];
+            __weak typeof(self) weakSelf = self;
+            __weak UIAlertController *weakAlert = alert;
+            [alert addAction:[UIAlertAction actionWithTitle:@"打开 AI 设置" style:UIAlertActionStyleDefault
+                handler:^(UIAlertAction *action) {
+                    [weakSelf afterDismissController:weakAlert perform:^{ [weakSelf showAISettings]; }];
+                }]];
+            [alert addAction:[UIAlertAction actionWithTitle:@"打开本地草稿" style:UIAlertActionStyleDefault
+                handler:^(UIAlertAction *action) {
+                    [weakSelf afterDismissController:weakAlert perform:^{ [weakSelf openDraftForPrompt:prompt]; }];
+                }]];
+            [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel
+                handler:^(UIAlertAction *action) { [weakSelf finishOrbAlert:weakAlert]; }]];
+            [self presentViewController:alert animated:YES completion:nil];
+            return;
+        }
+        NSString *model = [_aiConfiguration modelForProvider:provider];
+        generator = ^(NSString *request, OSCardGenerationCompletion completion) {
+            [OSAICardGenerator generateCardForPrompt:request provider:provider model:model APIKey:apiKey completion:completion];
+        };
     }
     NSUUID *requestID = NSUUID.UUID;
     _generationID = requestID;
     _send.enabled = NO;
+    self.navigationItem.leftBarButtonItem.enabled = NO;
     self.navigationItem.rightBarButtonItem.enabled = NO;
     _grid.userInteractionEnabled = NO;
     _progress.hidden = NO;
@@ -684,8 +735,9 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
     void (^finish)(NSString *, NSString *, NSError *) = ^(NSString *title, NSString *html, NSError *error) {
         dispatch_async(dispatch_get_main_queue(), ^{ [weakSelf finishGeneration:requestID title:title html:html prompt:prompt error:error]; });
     };
-    self.generateCard(prompt, finish);
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 45 * NSEC_PER_SEC), dispatch_get_main_queue(), ^{ finish(nil, nil, nil); });
+    generator(prompt, finish);
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(timeout * NSEC_PER_SEC)),
+        dispatch_get_main_queue(), ^{ finish(nil, nil, nil); });
 }
 
 - (void)finishGeneration:(NSUUID *)requestID title:(NSString *)title html:(NSString *)html
@@ -693,12 +745,20 @@ typedef BOOL (^OSSaveCard)(NSString *title, NSString *html, NSString *icon, NSAr
     if (![_generationID isEqual:requestID]) return;
     _generationID = nil;
     _send.enabled = YES;
+    self.navigationItem.leftBarButtonItem.enabled = YES;
     self.navigationItem.rightBarButtonItem.enabled = YES;
     _grid.userInteractionEnabled = YES;
     [_progress stopAnimating];
     _progress.hidden = YES;
     if (error || !html.length || [html lengthOfBytesUsingEncoding:NSUTF8StringEncoding] > OSHTMLLimit) {
-        OSShowMessage(self, @"生成失败", error.localizedDescription ?: @"生成超时，或返回的 HTML 为空或超出 512 KB。");
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"生成失败"
+            message:error.localizedDescription ?: @"生成超时，或返回的 HTML 为空或超出 512 KB。"
+            preferredStyle:UIAlertControllerStyleAlert];
+        __weak typeof(self) weakSelf = self;
+        __weak UIAlertController *weakAlert = alert;
+        [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleCancel
+            handler:^(UIAlertAction *action) { [weakSelf finishOrbAlert:weakAlert]; }]];
+        [self presentViewController:alert animated:YES completion:nil];
         return;
     }
     [self editTitle:@"检查生成结果" name:title ?: @"我的微应用" html:html prompt:prompt icon:@"sparkles"
